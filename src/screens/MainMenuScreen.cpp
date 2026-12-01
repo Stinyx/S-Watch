@@ -18,6 +18,8 @@ MainMenuScreen::MainMenuScreen(){
 
         if (settingsManager.data.clockStyle > 2) settingsManager.data.clockStyle = 2;
         if(settingsManager.data.clockStyle < 0) settingsManager.data.clockStyle = 0;
+
+        settingsManager.save();
     });
     newSelection("Alarms", NULL);
     newSelection("Timers", NULL);

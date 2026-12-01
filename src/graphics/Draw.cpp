@@ -53,7 +53,7 @@ void Draw::drawTime(int x, int y, int style) {
     char timeToString[5];
 
     snprintf(timeToString, sizeof(timeToString),
-             "%02d%02d", currentTime.hour, currentTime.minute);
+             "%02d%02d", hour, currentTime.minute);
 
         int offset = 0;
 
