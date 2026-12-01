@@ -2,7 +2,6 @@
 #include "config/WifiCredentials.h"
 #include <WiFi.h>
 #include "esp_bt.h"
-#include "config/Debug.h"
 
 // Returns the current date and time via NTP through a WIFI connection
 //

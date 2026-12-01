@@ -6,27 +6,42 @@
 
 // Initialise the options directly in the class constructor
 MainMenuScreen::MainMenuScreen(){
+    /*
     newSelection("Watch Face", [](){
         screenManager.setScreen(clockScreen);
     });
-
-    newSelection("Device Info", [](){
-        screenManager.setScreen(infoScreen);
+    */
+    newSelection("Watch Style", [](){
+        return;
     });
+
+    newSelection("Alarms", [](){
+       return;
+    });
+
+    newSelection("Timers", [](){
+       return;
+    });
+
+    newSelection("Date & Time", NULL);
+
+    /*
+    this has to be in the time settings
+    newSelection("Time Mode", NULL);
+    newSelection("Sync Time", NULL);
+    newSelection("Set Time", NULL);
+    */
 
     newSelection("Settings", [](){
         screenManager.setScreen(settingsScreen);
     });
 
-    newSelection("TEST 1", NULL);
-    newSelection("TEST 2", NULL);
-    newSelection("TEST 3", NULL);
-    newSelection("TEST 4", NULL);
-    newSelection("TEST 5", NULL);
-    newSelection("TEST 6", NULL);
-    newSelection("TEST 7", NULL);
-    newSelection("TEST 8", NULL);
-    newSelection("TEST 9", NULL);
+    newSelection("About", [](){
+        screenManager.setScreen(infoScreen);
+    });
+
+
+
 
 }
 

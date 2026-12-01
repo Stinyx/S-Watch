@@ -7,15 +7,11 @@
 // Initialise the options directly in the class constructor
 SettingsScreen::SettingsScreen(){
 
-    newSelection("SETTING 1", NULL);
-    newSelection("SETTING 2", NULL);
-    newSelection("SETTING 3", NULL);
-    newSelection("SETTING 4", NULL);
-    newSelection("SETTING 5", NULL);
-    newSelection("SETTING 6", NULL);
-    newSelection("SETTING 7", NULL);
-    newSelection("SETTING 8", NULL);
-    newSelection("SETTING 9", NULL);
+    newSelection("Invert Display", NULL);
+    newSelection("Sleep Mode", NULL);
+    newSelection("Orientation", NULL);
+    newSelection("Feedback", NULL);
+    newSelection("Auto Sync", NULL);
 
 }
 

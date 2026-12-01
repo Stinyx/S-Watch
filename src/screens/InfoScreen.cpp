@@ -14,8 +14,8 @@ void InfoScreen::draw() {
     do {
         drawing.fill(FULLSCREEN);
         drawing.drawText("DEVICE INFO", 15, 30);
-        drawing.drawText("hello :3", 15, 70);
-        drawing.drawText("ver: idk", 15, 95);
+        drawing.drawText("Uptime: long time", 15, 70);
+        drawing.drawText("Ver: 1.0", 15, 95);
         drawing.drawText("Creator: Stinyx", 15, 120);
         drawing.drawText("BACK to menu", 15, 160);
 
