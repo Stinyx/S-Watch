@@ -3,6 +3,7 @@
 #include "graphics/Draw.h"
 #include "Screens.h"
 #include "services/ScreenManager.h"
+#include "services/SettingsManager.h"
 
 // Initialise the options directly in the class constructor
 MainMenuScreen::MainMenuScreen(){
@@ -11,19 +12,17 @@ MainMenuScreen::MainMenuScreen(){
         screenManager.setScreen(clockScreen);
     });
     */
-    newSelection("Watch Style", [](){
-        return;
-    });
+    newSelection("Watch Style", NULL);
+    newSelection("Clock Style", [](){
+        settingsManager.data.clockStyle++;
 
-    newSelection("Alarms", [](){
-       return;
+        if (settingsManager.data.clockStyle > 2) settingsManager.data.clockStyle = 2;
+        if(settingsManager.data.clockStyle < 0) settingsManager.data.clockStyle = 0;
     });
-
-    newSelection("Timers", [](){
-       return;
-    });
-
+    newSelection("Alarms", NULL);
+    newSelection("Timers", NULL);
     newSelection("Date & Time", NULL);
+
 
     /*
     this has to be in the time settings

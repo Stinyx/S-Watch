@@ -1,19 +1,38 @@
 #include "SettingsManager.h"
 
+SettingsManager settingsManager;
+
+void SettingsManager::init() {
+    load();
+}
+
 void SettingsManager::save(){
-    preferences.begin("watch", false);
+    if (!preferences.begin("watch", false)) {
+        return;
+    }
+
     preferences.putBool("24h", data.use24Hour);
     preferences.putUChar("Style", data.clockStyle);
     preferences.putUChar("Screen", data.clockScreen);
-    preferences.putBool("Disabled", data.vibeFeedback);
+    preferences.putBool("Feedback", data.vibeFeedback);
+
     preferences.end();
 }
 
 void SettingsManager::load(){
-    preferences.begin("watch", true);
+    if (!preferences.begin("watch", true)) {
+        data = WatchSettings{};
+        return;
+    }
+
     data.use24Hour = preferences.getBool("24h", true);
     data.clockStyle = preferences.getUChar("Style", 0);
     data.clockScreen = preferences.getUChar("Screen", 0);
-    data.vibeFeedback = preferences.getBool("Disabled", false);
+    data.vibeFeedback = preferences.getBool("Feedback", false);
+
     preferences.end();
+
+    if (data.clockStyle >= 3) {
+        data.clockStyle = 0;
+    }
 }

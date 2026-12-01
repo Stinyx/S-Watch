@@ -6,6 +6,7 @@
 #include "services/TimeManager.h"
 #include "services/PowerManager.h"
 #include "services/ScreenManager.h"
+#include "services/SettingsManager.h"
 
 #include "hardware/Button.h"
 #include "hardware/Display.h"
@@ -48,6 +49,8 @@ void App::begin() {
     bool coldBoot = (cause == ESP_SLEEP_WAKEUP_UNDEFINED);
     bool timerWake = (cause == ESP_SLEEP_WAKEUP_TIMER);
     bool buttonWake = (cause == ESP_SLEEP_WAKEUP_EXT1);
+
+    settingsManager.init();
 
     displayController.init();
     powerManager.init();

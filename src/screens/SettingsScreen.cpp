@@ -3,14 +3,18 @@
 #include "graphics/Draw.h"
 #include "Screens.h"
 #include "services/ScreenManager.h"
+#include "services/SettingsManager.h"
 
 // Initialise the options directly in the class constructor
 SettingsScreen::SettingsScreen(){
 
-    newSelection("Invert Display", NULL);
-    newSelection("Sleep Mode", NULL);
-    newSelection("Orientation", NULL);
-    newSelection("Feedback", NULL);
+    //newSelection("Invert Display", NULL);
+    //newSelection("Sleep Mode", NULL);
+    //newSelection("Orientation", NULL);
+    newSelection("Time Format", [](){
+        settingsManager.data.use24Hour = !settingsManager.data.use24Hour;
+    });
+
     newSelection("Auto Sync", NULL);
 
 }

@@ -2,6 +2,7 @@
 #include "hardware/Display.h"
 #include "ClockStyles.h"
 #include "Images.h"
+#include "services/SettingsManager.h"
 
 // Draws a full screen image on the screen
 void Draw::drawImage(const unsigned char* image){
@@ -34,6 +35,20 @@ void Draw::drawTime(int x, int y, int style) {
     int digitSpacing = 5;
 
     DateTime currentTime = timeManager.getCurrentTime();
+
+    const WatchSettings& settings = settingsManager.data;
+
+    style = settings.clockStyle;
+
+    int hour = currentTime.hour;
+
+    if (!settings.use24Hour) {
+        hour %= 12;
+
+        if (hour == 0) {
+            hour = 12;
+        }
+    }
 
     char timeToString[5];
 

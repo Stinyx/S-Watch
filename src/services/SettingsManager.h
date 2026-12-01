@@ -5,7 +5,7 @@ struct WatchSettings{
    bool use24Hour = true;
    uint8_t clockStyle = 0;
    uint8_t clockScreen = 0;
-   bool vibeFeedback = true;
+   bool vibeFeedback = false;
 };
 
 class SettingsManager{
@@ -18,3 +18,5 @@ class SettingsManager{
     private:
         Preferences preferences;
 };
+
+extern SettingsManager settingsManager;
