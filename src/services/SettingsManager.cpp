@@ -6,6 +6,10 @@ void SettingsManager::init() {
     load();
 }
 
+void SettingsManager::newSetting(const char* name, const char* key){
+    this->settings.emplace_back(name, key);
+};
+
 void SettingsManager::save(){
     if (!preferences.begin("watch", false)) {
         return;

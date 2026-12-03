@@ -12,9 +12,11 @@ SettingsScreen::SettingsScreen(){
     //newSelection("Sleep Mode", NULL);
     //newSelection("Orientation", NULL);
     newSelection("Time Format", [](){
+        /*
         settingsManager.data.use24Hour = !settingsManager.data.use24Hour;
 
         settingsManager.save();
+        */
     });
 
     newSelection("Auto Sync", NULL);
