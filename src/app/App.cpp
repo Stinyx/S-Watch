@@ -29,6 +29,7 @@ InitialisingScreen initialisingScreen;
 MainMenuScreen mainMenuScreen;
 InfoScreen infoScreen;
 SettingsScreen settingsScreen;
+SettingChangeScreen settingChangeScreen;
 
 // Timeouts
 static unsigned long lastActivity = 0;

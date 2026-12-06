@@ -8,8 +8,7 @@
 
 class Selection {
 public:
-    Selection(const char* name, void (*callback)())
-        : name(name), callback(callback) {}
+    Selection(const char* name, void (*callback)()) : name(name), callback(callback) {}
 
     void (*callback)();
     const char* name;
@@ -80,8 +79,7 @@ public:
         }
 
         bool showTopArrow = menuScrollOffset > 0;
-        bool showBottomArrow =
-            menuScrollOffset + visibleItems < totalItems;
+        bool showBottomArrow = menuScrollOffset + visibleItems < totalItems;
 
         if (showTopArrow) {
             display.setCursor(94, 53);
@@ -100,8 +98,7 @@ public:
             display.print(selectionIndex == selectedIndex ? "> " : "  ");
             display.print(selection.name);
 
-            if (showsSettingValues() &&
-                selectionIndex < settingsManager.settings.size()) {
+            if (showsSettingValues() && selectionIndex < settingsManager.settings.size()) {
                 const Setting& setting =
                     settingsManager.settings[selectionIndex];
 

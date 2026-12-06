@@ -1,4 +1,5 @@
 #include "SettingsManager.h"
+#include <cstring>
 
 SettingsManager settingsManager;
 
@@ -57,6 +58,36 @@ void SettingsManager::changeSetting(uint8_t index) {
     }
 
     save();
+}
+
+const Setting* SettingsManager::getSetting(const char* key) const {
+    for (const Setting& setting : settings) {
+        if (strcmp(setting.key, key) == 0) {
+            return &setting;
+        }
+    }
+
+    return nullptr;
+}
+
+bool SettingsManager::getBoolSetting(const char* key, bool defaultValue) const {
+    const Setting* setting = getSetting(key);
+
+    if (!setting || setting->type != SettingType::Bool) {
+        return defaultValue;
+    }
+
+    return setting->boolValue;
+}
+
+uint8_t SettingsManager::getChoiceSetting(const char* key, uint8_t defaultValue) const {
+    const Setting* setting = getSetting(key);
+
+    if (!setting || setting->type != SettingType::Choice) {
+        return defaultValue;
+    }
+
+    return setting->choiceValue;
 }
 
 void SettingsManager::save() {

@@ -33,25 +33,10 @@ void Draw::drawText(char *text, int x, int y){
 // Draws the current time at given coordinates on the screen
 void Draw::drawTime(int x, int y, int style) {
     int digitSpacing = 5;
-    bool use24Hour = true;
 
     DateTime currentTime = timeManager.getCurrentTime();
-
-    // Read the settings from SettingsManager.
-    for (const Setting& setting : settingsManager.settings) {
-        if (strcmp(setting.key, "clockStyle") == 0 &&
-            setting.type == SettingType::Choice) {
-            if (setting.choiceValue < setting.choiceCount) {
-                style = setting.choiceValue;
-            }
-        }
-
-        if (strcmp(setting.key, "timeFormat") == 0 &&
-            setting.type == SettingType::Choice) {
-            use24Hour = (setting.choiceValue == 0);
-        }
-    }
-
+    style = settingsManager.getChoiceSetting("clockStyle", 0);
+    bool use24Hour = settingsManager.getChoiceSetting("timeFormat", 0) == 0;
     int hour = currentTime.hour;
 
     if (!use24Hour) {
