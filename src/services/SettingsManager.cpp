@@ -41,24 +41,6 @@ void SettingsManager::newChoiceSetting(const char* name, const char* key, uint8_
     settings.push_back(setting);
 }
 
-void SettingsManager::changeSetting(uint8_t index) {
-    if (index >= settings.size()) return;
-
-    Setting& setting = settings[index];
-
-    if (setting.type == SettingType::Bool) {
-        setting.boolValue = !setting.boolValue;
-    }
-
-    else if (setting.type == SettingType::Choice) {
-        if (setting.choiceCount == 0) return;
-
-        setting.choiceValue =
-            (setting.choiceValue + 1) % setting.choiceCount;
-    }
-
-    save();
-}
 
 void SettingsManager::setSettingValue(uint8_t index, uint8_t value) {
     if (index >= settings.size()) return;

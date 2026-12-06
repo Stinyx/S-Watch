@@ -30,7 +30,6 @@ public:
 
     void newBoolSetting(const char* name, const char* key, bool defaultValue);
     void newChoiceSetting(const char* name, const char* key, uint8_t defaultValue, const char** choices, uint8_t choiceCount);
-    void changeSetting(uint8_t index);
 
     const Setting* getSetting(const char* key) const;
     bool getBoolSetting(const char* key, bool defaultValue = false) const;

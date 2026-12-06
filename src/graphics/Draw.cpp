@@ -25,7 +25,7 @@ void Draw::setPartial(int x, int y, int w, int h){
 }
 
 // Draws text at given coordinates on the screen
-void Draw::drawText(char *text, int x, int y){
+void Draw::drawText(const char *text, int x, int y){
     display.setCursor(x, y);
     display.printf("%s", text);
 }

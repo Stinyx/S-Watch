@@ -60,9 +60,7 @@ DateTime TimeManager::getDateTime() const{
 
 // Getter for the current time
 DateTime TimeManager::getCurrentTime() const{
-  DateTime time = this->currentTime;
-
-  return time;
+  return currentTime;
 };
 
 // Initialises the time if possible at first boot

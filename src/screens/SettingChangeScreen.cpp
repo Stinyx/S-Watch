@@ -23,8 +23,8 @@ void SettingChangeScreen::enter() {
     const Setting& setting = settingsManager.settings[settingIndex];
 
     if (setting.type == SettingType::Bool) {
-        newSelection("OFF", [](){});
-        newSelection("ON", [](){});
+        newSelection("OFF");
+        newSelection("ON");
     }
     else if (setting.type == SettingType::Choice) {
         for (uint8_t i = 0; i < setting.choiceCount; i++) {
@@ -34,15 +34,10 @@ void SettingChangeScreen::enter() {
 
     // Highlight the currently saved value.
     if (setting.type == SettingType::Bool) {
-        // OFF = 0, ON = 1
-        if (setting.boolValue) {
-            moveDown();
-        }
+        setSelected(setting.boolValue ? 1 : 0);
     }
-    else {
-        for (uint8_t i = 0; i < setting.choiceValue; i++) {
-            moveDown();
-        }
+    else if (setting.type == SettingType::Choice) {
+        setSelected(setting.choiceValue);
     }
 }
 

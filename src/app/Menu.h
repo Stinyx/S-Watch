@@ -16,9 +16,15 @@ public:
 
 class Menu : public Screen {
 public:
-    void newSelection(const char* name, void (*callback)()) {
+    void newSelection(const char* name, void (*callback)() = nullptr) {
         selections.emplace_back(name, callback);
     }
+
+    void setSelected(int index) {
+        if (index >= 0 && index < selections.size()) {
+            selected = index;
+        }
+    }   
 
     void clearSelections() {
         selections.clear();
