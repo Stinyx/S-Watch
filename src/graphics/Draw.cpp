@@ -33,16 +33,28 @@ void Draw::drawText(char *text, int x, int y){
 // Draws the current time at given coordinates on the screen
 void Draw::drawTime(int x, int y, int style) {
     int digitSpacing = 5;
+    bool use24Hour = true;
 
     DateTime currentTime = timeManager.getCurrentTime();
 
-    const WatchSettings& settings = settingsManager.data;
+    // Read the settings from SettingsManager.
+    for (const Setting& setting : settingsManager.settings) {
+        if (strcmp(setting.key, "clockStyle") == 0 &&
+            setting.type == SettingType::Choice) {
+            if (setting.choiceValue < setting.choiceCount) {
+                style = setting.choiceValue;
+            }
+        }
 
-    style = settings.clockStyle;
+        if (strcmp(setting.key, "timeFormat") == 0 &&
+            setting.type == SettingType::Choice) {
+            use24Hour = (setting.choiceValue == 0);
+        }
+    }
 
     int hour = currentTime.hour;
 
-    if (!settings.use24Hour) {
+    if (!use24Hour) {
         hour %= 12;
 
         if (hour == 0) {
@@ -55,31 +67,30 @@ void Draw::drawTime(int x, int y, int style) {
     snprintf(timeToString, sizeof(timeToString),
              "%02d%02d", hour, currentTime.minute);
 
-        int offset = 0;
+    int offset = 0;
 
-        for (int i = 0; i < 4; i++) {
-            int digit = timeToString[i] - '0';
+    for (int i = 0; i < 4; i++) {
+        int digit = timeToString[i] - '0';
 
-            drawDigit(x + offset, y, digit, style);
+        drawDigit(x + offset, y, digit, style);
 
-            if (i == 1) {
-                offset += digit_width + 3;
+        if (i == 1) {
+            offset += digit_width + 3;
 
-                display.drawXBitmap(
-                    x + offset,
-                    y + (digit_height - dots_height) / 2,
-                    dots,
-                    dots_width,
-                    dots_height,
-                    GxEPD_BLACK
-                );
+            display.drawXBitmap(
+                x + offset,
+                y + (digit_height - dots_height) / 2,
+                dots,
+                dots_width,
+                dots_height,
+                GxEPD_BLACK
+            );
 
-                offset += dots_width + 3;
-            } else {
-                offset += digit_width + digitSpacing;
-            }
+            offset += dots_width + 3;
+        } else {
+            offset += digit_width + digitSpacing;
         }
-
+    }
 }
 
 // Draws the current battery percentage and status at given coordinates on the screen

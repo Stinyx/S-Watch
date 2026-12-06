@@ -1,3 +1,4 @@
+
 #include "SettingsScreen.h"
 #include "hardware/Display.h"
 #include "graphics/Draw.h"
@@ -5,21 +6,19 @@
 #include "services/ScreenManager.h"
 #include "services/SettingsManager.h"
 
-SettingsScreen::SettingsScreen() {
-    for (uint8_t i = 0; i < settingsManager.settings.size(); i++) {
-        newSelection(
-            const_cast<char*>(settingsManager.settings[i].name),
-            [](){}
-        );
-    }
-}
+SettingsScreen::SettingsScreen() {}
 
-// Reset current menu selection upon entering the menu
+// Build the menu after SettingsManager has initialized.
 void SettingsScreen::enter() {
+    clearSelections();
+
+    for (const Setting& setting : settingsManager.settings) {
+        newSelection(setting.name, [](){});
+    }
+
     reset();
 }
 
-// Handle the input on the current screen
 void SettingsScreen::handleInput(Input input) {
     switch (input) {
         case Input::Up:
@@ -34,8 +33,9 @@ void SettingsScreen::handleInput(Input input) {
 
         case Input::Select:
             settingsManager.changeSetting(getSelected());
+            update();
             break;
-        
+
         case Input::Back:
             screenManager.setScreen(mainMenuScreen);
             break;
@@ -45,7 +45,6 @@ void SettingsScreen::handleInput(Input input) {
     }
 }
 
-// Draw the screen upon first entering it 
 void SettingsScreen::draw() {
     display.setFullWindow();
     display.firstPage();
@@ -53,22 +52,16 @@ void SettingsScreen::draw() {
     do {
         drawing.fill(FULLSCREEN);
         drawing.drawText("SETTINGS", 15, 25);
-
         drawMenuItems();
-
     } while (display.nextPage());
 }
 
-// Partially update the screen after button interactions
 void SettingsScreen::update() {
-
     drawing.setPartial(0, 40, 200, 200);
     display.firstPage();
-    do{
+
+    do {
         drawing.fill(0, 40, 200, 200);
-        
         drawMenuItems();
-
-    }while(display.nextPage());       
-
+    } while (display.nextPage());
 }

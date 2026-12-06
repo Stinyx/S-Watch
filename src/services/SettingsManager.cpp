@@ -4,12 +4,14 @@ SettingsManager settingsManager;
 
 // Keep these arrays alive for as long as the settings exist.
 const char* timeFormats[] = {"24 Hour", "12 Hour"};
-const char* clockStyles[] = {"Digital", "Minimal", "Analog"};
+const char* clockStyleNames[] = {"Digital", "Minimal", "Analog"};
 
 void SettingsManager::init() {
+    settings.clear();
+
     newBoolSetting("Auto Sync", "autoSync", true);
     newChoiceSetting("Time Format", "timeFormat", 0, timeFormats, 2);
-    newChoiceSetting( "Clock Style", "clockStyle", 0, clockStyles, 3);
+    newChoiceSetting("Clock Style", "clockStyle", 0, clockStyleNames, 3);
 
     load();
 }
