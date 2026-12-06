@@ -60,6 +60,23 @@ void SettingsManager::changeSetting(uint8_t index) {
     save();
 }
 
+void SettingsManager::setSettingValue(uint8_t index, uint8_t value) {
+    if (index >= settings.size()) return;
+
+    Setting& setting = settings[index];
+
+    if (setting.type == SettingType::Bool) {
+        setting.boolValue = (value != 0);
+    }
+    else if (setting.type == SettingType::Choice) {
+        if (value >= setting.choiceCount) return;
+
+        setting.choiceValue = value;
+    }
+
+    save();
+}
+
 const Setting* SettingsManager::getSetting(const char* key) const {
     for (const Setting& setting : settings) {
         if (strcmp(setting.key, key) == 0) {

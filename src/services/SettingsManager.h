@@ -36,6 +36,8 @@ public:
     bool getBoolSetting(const char* key, bool defaultValue = false) const;
     uint8_t getChoiceSetting(const char* key, uint8_t defaultValue = 0) const;
 
+    void setSettingValue(uint8_t index, uint8_t value);
+
 private:
     Preferences preferences;
 };

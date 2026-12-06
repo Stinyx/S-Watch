@@ -8,15 +8,42 @@
 
 SettingChangeScreen::SettingChangeScreen() {}
 
-// Build the menu after SettingsManager has initialized.
+void SettingChangeScreen::setSettingIndex(uint8_t index) {
+    settingIndex = index;
+}
+
+// Build a list of values for the selected setting.
 void SettingChangeScreen::enter() {
     clearSelections();
 
-    for (const Setting& setting : settingsManager.settings) {
-        newSelection(setting.name, [](){});
+    if (settingIndex >= settingsManager.settings.size()) {
+        return;
     }
 
-    reset();
+    const Setting& setting = settingsManager.settings[settingIndex];
+
+    if (setting.type == SettingType::Bool) {
+        newSelection("OFF", [](){});
+        newSelection("ON", [](){});
+    }
+    else if (setting.type == SettingType::Choice) {
+        for (uint8_t i = 0; i < setting.choiceCount; i++) {
+            newSelection(setting.choices[i], [](){});
+        }
+    }
+
+    // Highlight the currently saved value.
+    if (setting.type == SettingType::Bool) {
+        // OFF = 0, ON = 1
+        if (setting.boolValue) {
+            moveDown();
+        }
+    }
+    else {
+        for (uint8_t i = 0; i < setting.choiceValue; i++) {
+            moveDown();
+        }
+    }
 }
 
 void SettingChangeScreen::handleInput(Input input) {
@@ -32,11 +59,16 @@ void SettingChangeScreen::handleInput(Input input) {
             break;
 
         case Input::Select:
-            screenManager.setScreen(settingChangeScreen);
+            settingsManager.setSettingValue(
+                settingIndex,
+                getSelected()
+            );
+
+            screenManager.setScreen(settingsScreen);
             break;
 
         case Input::Back:
-            screenManager.setScreen(mainMenuScreen);
+            screenManager.setScreen(settingsScreen);
             break;
 
         default:
@@ -47,11 +79,16 @@ void SettingChangeScreen::handleInput(Input input) {
 void SettingChangeScreen::draw() {
     display.setFullWindow();
     display.firstPage();
-    const char* settingName = settingsManager.
+
+    const char* settingName = "SETTING";
+
+    if (settingIndex < settingsManager.settings.size()) {
+        settingName = settingsManager.settings[settingIndex].name;
+    }
 
     do {
         drawing.fill(FULLSCREEN);
-        drawing.drawText("SETTINGS", 15, 25);
+        drawing.drawText((char*)settingName, 15, 25);
         drawMenuItems();
     } while (display.nextPage());
 }

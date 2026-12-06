@@ -9,14 +9,17 @@
 SettingsScreen::SettingsScreen() {}
 
 // Build the menu after SettingsManager has initialized.
+
 void SettingsScreen::enter() {
-    clearSelections();
+    // Only build the menu once.
+    // This preserves the selected setting when returning.
+    if (size() == 0) {
+        for (const Setting& setting : settingsManager.settings) {
+            newSelection(setting.name, [](){});
+        }
 
-    for (const Setting& setting : settingsManager.settings) {
-        newSelection(setting.name, [](){});
+        reset();
     }
-
-    reset();
 }
 
 void SettingsScreen::handleInput(Input input) {
@@ -32,8 +35,8 @@ void SettingsScreen::handleInput(Input input) {
             break;
 
         case Input::Select:
-            settingsManager.changeSetting(getSelected());
-            update();
+            settingChangeScreen.setSettingIndex(getSelected());
+            screenManager.setScreen(settingChangeScreen);
             break;
 
         case Input::Back:

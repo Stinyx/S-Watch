@@ -104,11 +104,13 @@ public:
 
                 display.setCursor(140, y);
 
+                /* 
                 if (setting.type == SettingType::Bool) {
                     display.print(setting.boolValue ? "ON" : "OFF");
                 } else if (setting.choiceCount > 0) {
                     display.print(setting.choices[setting.choiceValue]);
                 }
+                */
             }
         }
 
