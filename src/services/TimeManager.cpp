@@ -64,15 +64,15 @@ DateTime TimeManager::getCurrentTime() const{
 };
 
 // Initialises the time if possible at first boot
-void TimeManager::init(){
-  currentTime = getDateTime();
-};
-
-// Updates and fetches the curent time through RTC
-void TimeManager::update() {
+void TimeManager::init() {
     setenv("TZ", timeZone, 1);
     tzset();
 
+    currentTime = getDateTime();
+}
+
+// Updates and fetches the curent time through RTC
+void TimeManager::update() {
     struct tm timeinfo = {};
 
     if (!getLocalTime(&timeinfo, 1000)) {

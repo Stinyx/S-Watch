@@ -107,7 +107,8 @@ void App::update() {
 void App::sleepUntilNextMinute() {
     display.hibernate();
 
-    rtc_clk_32k_enable(true);
+    timeManager.disableRadios();
+    buttons.enableWakeup();
 
     struct tm timeinfo = {};
     int secondsToSleep = 60;
@@ -119,10 +120,6 @@ void App::sleepUntilNextMinute() {
             secondsToSleep = 60;
         }
     }
-
-    timeManager.disableRadios();
-
-    buttons.enableWakeup();
 
     esp_sleep_enable_timer_wakeup(
         (uint64_t)secondsToSleep * 1000000ULL
