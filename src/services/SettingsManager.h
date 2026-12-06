@@ -1,40 +1,39 @@
 #pragma once
+
 #include <Preferences.h>
 #include <vector>
 
-enum SettingType{
-
+enum class SettingType {
+    Bool,
+    Choice
 };
 
-struct Setting{
+struct Setting {
     const char* name;
     const char* key;
+    SettingType type;
 
+    bool boolValue = false;
+    uint8_t choiceValue = 0;
+
+    const char** choices = nullptr;
+    uint8_t choiceCount = 0;
 };
 
-void newSetting(){
+class SettingsManager {
+public:
+    std::vector<Setting> settings;
 
-};
+    void init();
+    void load();
+    void save();
 
-/*
-struct WatchSettings{
-   bool use24Hour = true;
-   uint8_t clockStyle = 0;
-   uint8_t clockScreen = 0;
-   bool vibeFeedback = false;
-};
-*/
+    void newBoolSetting(const char* name, const char* key, bool defaultValue);
+    void newChoiceSetting(const char* name, const char* key, uint8_t defaultValue, const char** choices, uint8_t choiceCount);
+    void changeSetting(uint8_t index);
 
-class SettingsManager{
-    public:
-        std::vector<Setting> settings;
-
-        void load();
-        void save();
-        void init();
-        void newSetting(const char* name, const char* key);
-    private:
-        Preferences preferences;
+private:
+    Preferences preferences;
 };
 
 extern SettingsManager settingsManager;

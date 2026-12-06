@@ -113,6 +113,18 @@ public:
             }
 
             display.print(selection.name);
+
+            if (this == &settingsScreen) {
+                Setting& setting = settingsManager.settings[selectionIndex];
+
+                display.setCursor(140, y);
+
+                if (setting.type == SettingType::Bool) {
+                    display.print(setting.boolValue ? "ON" : "OFF");
+                } else if (setting.choiceCount > 0) {
+                    display.print(setting.choices[setting.choiceValue]);
+                }
+            }
         }
 
         if (showBottomArrow) {

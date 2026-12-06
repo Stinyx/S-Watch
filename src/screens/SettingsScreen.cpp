@@ -5,22 +5,13 @@
 #include "services/ScreenManager.h"
 #include "services/SettingsManager.h"
 
-// Initialise the options directly in the class constructor
-SettingsScreen::SettingsScreen(){
-
-    //newSelection("Invert Display", NULL);
-    //newSelection("Sleep Mode", NULL);
-    //newSelection("Orientation", NULL);
-    newSelection("Time Format", [](){
-        /*
-        settingsManager.data.use24Hour = !settingsManager.data.use24Hour;
-
-        settingsManager.save();
-        */
-    });
-
-    newSelection("Auto Sync", NULL);
-
+SettingsScreen::SettingsScreen() {
+    for (uint8_t i = 0; i < settingsManager.settings.size(); i++) {
+        newSelection(
+            const_cast<char*>(settingsManager.settings[i].name),
+            [](){}
+        );
+    }
 }
 
 // Reset current menu selection upon entering the menu
@@ -42,7 +33,7 @@ void SettingsScreen::handleInput(Input input) {
             break;
 
         case Input::Select:
-            activate();
+            settingsManager.changeSetting(getSelected());
             break;
         
         case Input::Back:
