@@ -55,7 +55,6 @@ void AlarmEditScreen::enter() {
 }
 
 void AlarmEditScreen::update() {
-    draw();
 }
 
 void AlarmEditScreen::draw() {
@@ -131,6 +130,187 @@ void AlarmEditScreen::drawEditor() {
         else if (selectedField == 5 &&
                  (alarm.repeat == AlarmRepeat::Weekly ||
                   alarm.repeat == AlarmRepeat::Monthly)) {
+            display.drawRect(5, 105, 190, 22, GxEPD_BLACK);
+        }
+        else if (selectedField == 6) {
+            display.drawRect(5, 127, 190, 22, GxEPD_BLACK);
+        }
+        else if (selectedField == 7) {
+            display.drawRect(5, 149, 190, 22, GxEPD_BLACK);
+        }
+
+    } while (display.nextPage());
+}
+
+// Partially redraws only the currently selected field.
+void AlarmEditScreen::drawEditorPartial() {
+    Alarm& alarm = alarmManager.getAlarm(selectedIndex);
+
+    int x = 5;
+    int y = 0;
+    int height = 22;
+
+    // Time digits.
+    if (selectedField < 4) {
+        drawing.setPartial(10, 30, 180, 48);
+
+        display.firstPage();
+
+        do {
+            drawing.fill(10, 30, 180, 48);
+
+            drawing.drawTimeEditor(
+                20,
+                38,
+                alarm.hour,
+                alarm.minute,
+                selectedField
+            );
+
+        } while (display.nextPage());
+
+        return;
+    }
+
+    // Repeat field.
+    if (selectedField == 4) {
+        y = 83;
+    }
+    // Day field.
+    else if (selectedField == 5) {
+        y = 105;
+    }
+    // Enabled field.
+    else if (selectedField == 6) {
+        y = 127;
+    }
+    // Delete field.
+    else if (selectedField == 7) {
+        y = 149;
+    }
+
+    drawing.setPartial(x, y, 190, height);
+
+    display.firstPage();
+
+    do {
+        drawing.fill(x, y, 190, height);
+
+        char buffer[32];
+
+        if (selectedField == 4) {
+            snprintf(
+                buffer,
+                sizeof(buffer),
+                "Repeat: %s",
+                repeatName(alarm.repeat)
+            );
+
+            drawing.drawText(buffer, 10, 100);
+            display.drawRect(5, 83, 190, 22, GxEPD_BLACK);
+        }
+        else if (selectedField == 5) {
+            if (alarm.repeat == AlarmRepeat::Weekly) {
+                snprintf(
+                    buffer,
+                    sizeof(buffer),
+                    "Day: %s",
+                    weekdayName(alarm.weekday)
+                );
+            }
+            else {
+                snprintf(
+                    buffer,
+                    sizeof(buffer),
+                    "Day: %u",
+                    alarm.dayOfMonth
+                );
+            }
+
+            drawing.drawText(buffer, 10, 122);
+            display.drawRect(5, 105, 190, 22, GxEPD_BLACK);
+        }
+        else if (selectedField == 6) {
+            drawing.drawText(
+                alarm.enabled ? "Enabled: Yes" : "Enabled: No",
+                10,
+                144
+            );
+
+            display.drawRect(5, 127, 190, 22, GxEPD_BLACK);
+        }
+        else if (selectedField == 7) {
+            drawing.drawText("Delete alarm", 10, 166);
+            display.drawRect(5, 149, 190, 22, GxEPD_BLACK);
+        }
+
+    } while (display.nextPage());
+}
+
+
+// Partially redraws the editor content when moving the selection.
+void AlarmEditScreen::drawEditorPartialAll() {
+    Alarm& alarm = alarmManager.getAlarm(selectedIndex);
+
+    drawing.setPartial(0, 30, 200, 150);
+
+    display.firstPage();
+
+    do {
+        drawing.fill(0, 30, 200, 150);
+
+        drawing.drawTimeEditor(
+            20,
+            38,
+            alarm.hour,
+            alarm.minute,
+            selectedField < 4 ? selectedField : -1
+        );
+
+        char buffer[32];
+
+        snprintf(
+            buffer,
+            sizeof(buffer),
+            "Repeat: %s",
+            repeatName(alarm.repeat)
+        );
+
+        drawing.drawText(buffer, 10, 100);
+
+        if (alarm.repeat == AlarmRepeat::Weekly) {
+            snprintf(
+                buffer,
+                sizeof(buffer),
+                "Day: %s",
+                weekdayName(alarm.weekday)
+            );
+
+            drawing.drawText(buffer, 10, 122);
+        }
+        else if (alarm.repeat == AlarmRepeat::Monthly) {
+            snprintf(
+                buffer,
+                sizeof(buffer),
+                "Day: %u",
+                alarm.dayOfMonth
+            );
+
+            drawing.drawText(buffer, 10, 122);
+        }
+
+        drawing.drawText(
+            alarm.enabled ? "Enabled: Yes" : "Enabled: No",
+            10,
+            144
+        );
+
+        drawing.drawText("Delete alarm", 10, 166);
+
+        if (selectedField == 4) {
+            display.drawRect(5, 83, 190, 22, GxEPD_BLACK);
+        }
+        else if (selectedField == 5) {
             display.drawRect(5, 105, 190, 22, GxEPD_BLACK);
         }
         else if (selectedField == 6) {
@@ -248,12 +428,25 @@ void AlarmEditScreen::handleInput(Input input) {
     switch (input) {
         case Input::Up:
             changeSelectedValue(1);
-            draw();
+
+            if (selectedField == 4) {
+                // Repeat changes can show or hide the Day field.
+                drawEditorPartialAll();
+            } else {
+                drawEditorPartial();
+            }
+
             break;
 
         case Input::Down:
             changeSelectedValue(-1);
-            draw();
+
+            if (selectedField == 4) {
+                drawEditorPartialAll();
+            } else {
+                drawEditorPartial();
+            }
+
             break;
 
         case Input::Select:
@@ -264,7 +457,6 @@ void AlarmEditScreen::handleInput(Input input) {
 
             selectedField++;
 
-            // Skip the day field for Once and Daily alarms.
             if (selectedField == 5 &&
                 (alarm.repeat == AlarmRepeat::Once ||
                  alarm.repeat == AlarmRepeat::Daily)) {
@@ -275,11 +467,10 @@ void AlarmEditScreen::handleInput(Input input) {
                 selectedField = 0;
             }
 
-            draw();
+            drawEditorPartialAll();
             break;
 
         case Input::Back:
-            // Back saves the alarm, including a newly created alarm.
             saveAndReturn();
             break;
 

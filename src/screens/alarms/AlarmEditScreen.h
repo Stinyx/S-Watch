@@ -21,6 +21,8 @@ private:
     void changeSelectedValue(int direction);
     void saveAndReturn();
     void deleteSelected();
+    void drawEditorPartial();
+    void drawEditorPartialAll();
 };
 
 extern AlarmEditScreen alarmEditScreen;

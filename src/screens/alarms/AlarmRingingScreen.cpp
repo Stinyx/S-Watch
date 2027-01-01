@@ -32,8 +32,8 @@ void AlarmRingingScreen::draw() {
             alarmManager.getRingingMinute()
         );
 
-        drawing.drawText("Press any button", 25, 135);
-        drawing.drawText("to dismiss", 55, 155);
+        drawing.drawText("Press any button", 20, 165);
+        drawing.drawText("to dismiss", 50, 185);
 
     } while (display.nextPage());
 }

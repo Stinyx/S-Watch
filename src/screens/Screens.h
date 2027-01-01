@@ -4,11 +4,11 @@
 #include "MainMenuScreen.h"
 #include "InfoScreen.h"
 #include "InitialisingScreen.h"
-#include "SettingsScreen.h"
-#include "SettingChangeScreen.h"
-#include "AlarmScreen.h"
-#include "AlarmEditScreen.h"
-#include "AlarmRingingScreen.h"
+#include "settings/SettingsScreen.h"
+#include "settings/SettingChangeScreen.h"
+#include "alarms/AlarmScreen.h"
+#include "alarms/AlarmEditScreen.h"
+#include "alarms/AlarmRingingScreen.h"
 
 extern ClockScreen clockScreen;
 extern MainMenuScreen mainMenuScreen;
