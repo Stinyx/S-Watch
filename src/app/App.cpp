@@ -7,6 +7,7 @@
 #include "services/PowerManager.h"
 #include "services/ScreenManager.h"
 #include "services/SettingsManager.h"
+#include "services/AlarmManager.h"
 
 #include "hardware/Button.h"
 #include "hardware/Display.h"
@@ -52,6 +53,7 @@ void App::begin() {
     bool buttonWake = (cause == ESP_SLEEP_WAKEUP_EXT1);
 
     settingsManager.init();
+    alarmManager.init();
 
     displayController.init();
     powerManager.init();
@@ -79,11 +81,20 @@ void App::begin() {
         timeManager.update();
     }
 
+    // Check alarms after refreshing the clock on every wake.
+    alarmManager.checkAlarms(timeManager.getCurrentTime());
+
     screenManager.setWatchFace(clockScreen);
     screenManager.setInitialScreen(clockScreen);
     
 
     lastActivity = millis();
+
+    // An alarm takes priority over the normal wake screen.
+    if (alarmManager.isRinging()) {
+        screenManager.setScreen(alarmScreen);
+        return;
+    }
 
     if (buttonWake) {
         Input wakeInput = buttons.getWakeupInput();
@@ -100,6 +111,16 @@ void App::begin() {
 // Update some parts of firmware
 void App::update() {
     timeManager.update();
+
+    alarmManager.checkAlarms(timeManager.getCurrentTime());
+
+    if (alarmManager.isRinging()) {
+        if (!screenManager.isActive(alarmScreen)) {
+            screenManager.setScreen(alarmScreen);
+        }
+        return;
+    }
+
     screenManager.update();
 }
 
@@ -137,7 +158,9 @@ void App::loop() {
     }
 
     if (!screenManager.isOnWatchFace()) {
-        if (millis() - lastActivity >= MENU_TIMEOUT) {
+        // Never automatically leave the alarm screen.
+        if (!alarmManager.isRinging() &&
+            millis() - lastActivity >= MENU_TIMEOUT) {
             screenManager.setScreen(clockScreen);
         }
     }

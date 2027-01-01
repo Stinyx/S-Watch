@@ -6,6 +6,7 @@
 #include "InitialisingScreen.h"
 #include "SettingsScreen.h"
 #include "SettingChangeScreen.h"
+#include "AlarmScreen.h"
 
 extern ClockScreen clockScreen;
 extern MainMenuScreen mainMenuScreen;
@@ -13,3 +14,4 @@ extern InfoScreen infoScreen;
 extern InitialisingScreen initialisingScreen;
 extern SettingsScreen settingsScreen;
 extern SettingChangeScreen settingChangeScreen;
+extern AlarmScreen alarmScreen;

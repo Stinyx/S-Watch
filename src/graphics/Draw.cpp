@@ -78,6 +78,59 @@ void Draw::drawTime(int x, int y, int style) {
     }
 }
 
+void Draw::drawTimeEditor(int x, int y, int hour, int minute, int selectedDigit) {
+    int digitSpacing = 5;
+
+    char timeToString[5];
+
+    snprintf(
+        timeToString,
+        sizeof(timeToString),
+        "%02d%02d",
+        hour,
+        minute
+    );
+
+    int style = settingsManager.getChoiceSetting("clockStyle", 0);
+    int offset = 0;
+
+    for (int i = 0; i < 4; i++) {
+        int digit = timeToString[i] - '0';
+        int digitX = x + offset;
+
+        // Outline the currently selected digit.
+        if (i == selectedDigit) {
+            display.drawRect(
+                digitX - 2,
+                y - 2,
+                digit_width + 4,
+                digit_height + 4,
+                GxEPD_BLACK
+            );
+        }
+
+        drawDigit(digitX, y, digit, style);
+
+        if (i == 1) {
+            offset += digit_width + 3;
+
+            display.drawXBitmap(
+                x + offset,
+                y + (digit_height - dots_height) / 2,
+                dots,
+                dots_width,
+                dots_height,
+                GxEPD_BLACK
+            );
+
+            offset += dots_width + 3;
+        }
+        else {
+            offset += digit_width + digitSpacing;
+        }
+    }
+}
+
 // Draws the current battery percentage and status at given coordinates on the screen
 void Draw::drawBattery(const BatteryInfo& battery, int x, int y, bool drawVolts, bool drawUSB) {
     char buffer[48];

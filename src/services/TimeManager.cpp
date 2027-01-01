@@ -51,6 +51,7 @@ DateTime TimeManager::getDateTime() const{
   time.year = timeinfo.tm_year + 1900;
   time.monthNumber = timeinfo.tm_mon + 1;
   time.monthText = "IDK";
+  time.weekday = timeinfo.tm_wday;
 
   WiFi.disconnect(true);
   WiFi.mode(WIFI_OFF);
@@ -73,6 +74,9 @@ void TimeManager::init() {
 
 // Updates and fetches the curent time through RTC
 void TimeManager::update() {
+    setenv("TZ", timeZone, 1);
+    tzset();
+
     struct tm timeinfo = {};
 
     if (!getLocalTime(&timeinfo, 1000)) {
@@ -85,6 +89,7 @@ void TimeManager::update() {
     currentTime.dayNumber = timeinfo.tm_mday;
     currentTime.year = timeinfo.tm_year + 1900;
     currentTime.monthNumber = timeinfo.tm_mon + 1;
+    currentTime.weekday = timeinfo.tm_wday;
 }
 
 // Disables WIFI and Bluetooth connection

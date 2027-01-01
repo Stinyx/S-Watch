@@ -12,6 +12,7 @@ class DateTime{
         int year = 0;
         int monthNumber = 0;
         const char* monthText = "NONE";
+        int weekday = 0;
 };
 
 
@@ -25,8 +26,6 @@ public:
 
     void disableRadios();
 private:
-    const long gmtOffset_sec = 3600;
-    const int daylightOffset_sec = 3600;
     const char* ntpServer = "pool.ntp.org";
     const char* timeZone = "CET-1CEST,M3.5.0,M10.5.0/3";
     DateTime currentTime;

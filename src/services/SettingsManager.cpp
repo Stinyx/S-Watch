@@ -5,7 +5,7 @@ SettingsManager settingsManager;
 
 // Keep these arrays alive for as long as the settings exist.
 const char* timeFormats[] = {"24 Hour", "12 Hour"};
-const char* clockStyleNames[] = {"Digital", "Minimal", "Analog"};
+const char* clockStyleNames[] = {"7-SEG", "7-SEG Ghost", "Comic Sans"};
 
 void SettingsManager::init() {
     settings.clear();

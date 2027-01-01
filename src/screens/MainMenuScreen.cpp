@@ -21,7 +21,9 @@ MainMenuScreen::MainMenuScreen(){
         settingsManager.save();
     });
     */
-    newSelection("Alarms");
+    newSelection("Alarms", [](){
+        screenManager.setScreen(alarmScreen);
+    });
     newSelection("Timers");
     newSelection("Date & Time");
 
