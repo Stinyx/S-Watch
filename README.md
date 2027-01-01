@@ -51,16 +51,16 @@ GND     →    GND
 * [x] Date and time functionality
 * [x] External buttons mapped for changing screens and UI handling
 * [ ] Manual NTP synchronization
-* [ ] Multiple clock display styles (currently 3 types)
+* [x] Multiple clock display styles (currently 3 types)
 
 # Integrated Screens
 
 * [x] **Clock** - shows current date and time (customizable in the future)
 * [x] **About** - Short information and custom about text (done but change info)
-* [ ] **Settings** - for changing UI and NTP Syncing, other settings soon (so far i have a menu)
+* [x] **Settings** - for changing UI and NTP Syncing, other settings soon (so far i have a menu)
 * [ ] **Timer** - stopwatch functionality
-* [ ] **Alarm** - set up alarms
-* [ ] **Navigation** - Changing between timer, alarm, settings, etc. (going to be in the menu)
+* [x] **Alarm** - set up alarms
+* [x] **Navigation** - Changing between timer, alarm, settings, etc. (going to be in the menu)
 
 # TODO (Future reference for code or hardware)
 
@@ -70,8 +70,8 @@ GND     →    GND
 * [x] Refactor code into multiple files for readability
 * [x] Show the current time
 * [x] Settings for customization (partly)
-* [x] Automatic NTP syncing (only on boot)
-* [ ] Timer functionality
+* [x] Automatic NTP syncing (only on boot so far)
+* [x] Timer/Alarm functionality
 * [ ] Stopwatch functionality
 * [ ] Customization and easier custom clock screens
 
@@ -84,7 +84,7 @@ GND     →    GND
 * Wifi indicator
 
 
-## Installation
+# Installation
 
 Get S-Watch running on your Watchy V3 in just a few steps.
 
