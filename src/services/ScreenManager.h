@@ -13,6 +13,7 @@ public:
     void setWatchFace(Screen& screen);
     bool isOnWatchFace() const;
     bool isActive(const Screen& screen) const;
+    Screen* getActiveScreen() const;
 
 private:
     Screen* activeScreen = nullptr;

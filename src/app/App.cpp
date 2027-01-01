@@ -92,7 +92,8 @@ void App::begin() {
 
     // An alarm takes priority over the normal wake screen.
     if (alarmManager.isRinging()) {
-        screenManager.setScreen(alarmScreen);
+        alarmRingingScreen.setReturnScreen(clockScreen);
+        screenManager.setScreen(alarmRingingScreen);
         return;
     }
 
@@ -115,9 +116,18 @@ void App::update() {
     alarmManager.checkAlarms(timeManager.getCurrentTime());
 
     if (alarmManager.isRinging()) {
-        if (!screenManager.isActive(alarmScreen)) {
-            screenManager.setScreen(alarmScreen);
+        if (!screenManager.isActive(alarmRingingScreen)) {
+            Screen* previousScreen = screenManager.getActiveScreen();
+
+            if (previousScreen != nullptr) {
+                alarmRingingScreen.setReturnScreen(*previousScreen);
+            } else {
+                alarmRingingScreen.setReturnScreen(clockScreen);
+            }
+
+            screenManager.setScreen(alarmRingingScreen);
         }
+
         return;
     }
 

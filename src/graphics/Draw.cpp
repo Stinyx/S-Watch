@@ -31,13 +31,15 @@ void Draw::drawText(const char *text, int x, int y){
 }
 
 // Draws the current time at given coordinates on the screen
+// Draws the current time at given coordinates.
 void Draw::drawTime(int x, int y, int style) {
-    int digitSpacing = 5;
-
     DateTime currentTime = timeManager.getCurrentTime();
-    style = settingsManager.getChoiceSetting("clockStyle", 0);
-    bool use24Hour = settingsManager.getChoiceSetting("timeFormat", 0) == 0;
+
     int hour = currentTime.hour;
+    int minute = currentTime.minute;
+
+    bool use24Hour =
+        settingsManager.getChoiceSetting("timeFormat", 0) == 0;
 
     if (!use24Hour) {
         hour %= 12;
@@ -47,10 +49,27 @@ void Draw::drawTime(int x, int y, int style) {
         }
     }
 
+    drawTime(x, y, hour, minute, style);
+}
+
+// Draws a supplied hour and minute using the selected clock style.
+void Draw::drawTime(int x, int y, int hour, int minute, int style) {
+    int digitSpacing = 5;
+
+    style = settingsManager.getChoiceSetting("clockStyle", 0);
+
+    hour = constrain(hour, 0, 23);
+    minute = constrain(minute, 0, 59);
+
     char timeToString[5];
 
-    snprintf(timeToString, sizeof(timeToString),
-             "%02d%02d", hour, currentTime.minute);
+    snprintf(
+        timeToString,
+        sizeof(timeToString),
+        "%02d%02d",
+        hour,
+        minute
+    );
 
     int offset = 0;
 

@@ -57,4 +57,8 @@ bool ScreenManager::isActive(const Screen& screen) const {
     return activeScreen == &screen;
 }
 
+Screen* ScreenManager::getActiveScreen() const {
+    return activeScreen;
+}
+
 

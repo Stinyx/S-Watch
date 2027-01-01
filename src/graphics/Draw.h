@@ -7,6 +7,7 @@ class Draw {
 public:
     void drawImage(const unsigned char* image);
     void drawTime(int x, int y, int style = 1);
+    void drawTime(int x, int y, int hour, int minute, int style = 1);
     void drawBattery(const BatteryInfo& battery, int x, int y, bool drawVolts = true, bool drawUSB = true);
     void drawDate(int x, int y, bool drawYear = true);  
     void drawText(const char *text, int x, int y);

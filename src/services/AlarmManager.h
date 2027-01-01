@@ -9,7 +9,8 @@
 enum class AlarmRepeat : uint8_t {
     Daily = 0,
     Weekly = 1,
-    Monthly = 2
+    Monthly = 2,
+    Once = 3
 };
 
 struct Alarm {
@@ -17,7 +18,8 @@ struct Alarm {
     uint8_t minute = 0;
     bool enabled = true;
 
-    AlarmRepeat repeat = AlarmRepeat::Daily;
+    // Once is the default for newly created alarms.
+    AlarmRepeat repeat = AlarmRepeat::Once;
 
     // Sunday = 0, Monday = 1, ... Saturday = 6
     uint8_t weekday = 1;
@@ -46,6 +48,9 @@ public:
     bool isRinging() const;
     void dismiss();
 
+    uint8_t getRingingHour() const;
+    uint8_t getRingingMinute() const;
+
 private:
     Preferences preferences;
 
@@ -53,6 +58,9 @@ private:
     std::vector<uint32_t> lastFiredDates;
 
     bool ringing = false;
+
+    uint8_t ringingHour = 0;
+    uint8_t ringingMinute = 0;
 };
 
 extern AlarmManager alarmManager;

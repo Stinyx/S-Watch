@@ -7,6 +7,7 @@ AlarmManager alarmManager;
 void AlarmManager::init() {
     alarms.clear();
     lastFiredDates.clear();
+
     ringing = false;
 
     preferences.begin("alarms", false);
@@ -105,11 +106,12 @@ void AlarmManager::addAlarm() {
     }
 
     Alarm alarm;
+    alarm.repeat = AlarmRepeat::Once;
 
     alarms.push_back(alarm);
     lastFiredDates.push_back(0);
 
-    save();
+    // Do not save yet. The editor saves when the user leaves it.
 }
 
 void AlarmManager::deleteAlarm(uint8_t index) {
@@ -129,21 +131,27 @@ void AlarmManager::checkAlarms(const DateTime& now) {
         (uint32_t)now.monthNumber * 100UL +
         (uint32_t)now.dayNumber;
 
-    for (uint8_t i = 0; i < alarms.size(); i++) {
+    bool changed = false;
+
+    uint8_t i = 0;
+
+    while (i < alarms.size()) {
         Alarm& alarm = alarms[i];
 
-        if (!alarm.enabled) {
-            continue;
-        }
-
-        if (alarm.hour != now.hour ||
+        if (!alarm.enabled ||
+            alarm.hour != now.hour ||
             alarm.minute != now.minute) {
+            i++;
             continue;
         }
 
         bool repeatMatches = false;
 
         switch (alarm.repeat) {
+            case AlarmRepeat::Once:
+                repeatMatches = true;
+                break;
+
             case AlarmRepeat::Daily:
                 repeatMatches = true;
                 break;
@@ -157,18 +165,31 @@ void AlarmManager::checkAlarms(const DateTime& now) {
                 break;
         }
 
-        if (!repeatMatches) {
+        if (!repeatMatches || lastFiredDates[i] == today) {
+            i++;
             continue;
         }
 
-        // Do not trigger the same alarm more than once per date.
-        if (lastFiredDates[i] == today) {
-            continue;
-        }
-
-        lastFiredDates[i] = today;
         ringing = true;
+        ringingHour = alarm.hour;
+        ringingMinute = alarm.minute;
 
+        if (alarm.repeat == AlarmRepeat::Once) {
+            // One-time alarms are removed immediately after triggering.
+            alarms.erase(alarms.begin() + i);
+            lastFiredDates.erase(lastFiredDates.begin() + i);
+
+            changed = true;
+
+            // Do not increment i: the next alarm has moved into this slot.
+        } else {
+            lastFiredDates[i] = today;
+            changed = true;
+            i++;
+        }
+    }
+
+    if (changed) {
         save();
     }
 }
@@ -179,4 +200,12 @@ bool AlarmManager::isRinging() const {
 
 void AlarmManager::dismiss() {
     ringing = false;
+}
+
+uint8_t AlarmManager::getRingingHour() const {
+    return ringingHour;
+}
+
+uint8_t AlarmManager::getRingingMinute() const {
+    return ringingMinute;
 }
