@@ -84,4 +84,74 @@ GND     →    GND
 * Wifi indicator
 
 
+## Installation
+
+Get S-Watch running on your Watchy V3 in just a few steps.
+
+### Requirements
+
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [PlatformIO IDE extension](https://platformio.org/install/ide?install=vscode)
+- A Watchy V3
+- A USB micro data cable (not a charge-only cable)
+
+### 1. Clone the repository
+
+Open a terminal and clone the project:
+
+```bash
+git clone https://github.com/stinyx/s-watch.git
+```
+
+Open the newly cloned `s-watch` folder in Visual Studio Code.
+
+### 2. Open the project in PlatformIO
+
+Make sure the PlatformIO IDE extension is installed and activated.
+
+PlatformIO should automatically detect the project configuration. The project is configured for the **Watchy V3 (`watchy_v3`)** environment, so you shouldn't need to change the board or flash settings.
+
+Wait for PlatformIO to finish initializing the project and downloading its dependencies.
+
+### 3. Connect your Watchy
+
+Connect your Watchy V3 to your computer using a USB data cable.
+
+Before uploading, put the watch into **bootloader mode**:
+
+1. Connect the USB cable to your Watchy.
+2. Press and hold the **Back** and **Up** buttons together for more than 4 seconds.
+3. Release the **Back** button first.
+4. Release the **Up** button second.
+
+Your computer should detect the watch as an ESP32-S3 serial device.
+
+### 4. Upload the firmware
+
+In Visual Studio Code:
+
+1. Open the PlatformIO panel.
+2. Make sure the `watchy_v3` environment is selected.
+3. Click **Upload** (the right-arrow icon in the PlatformIO toolbar).
+4. Wait for the firmware to compile and upload.
+
+If PlatformIO doesn't detect the correct serial port, select your Watchy's port manually. If no port appears, try entering bootloader mode again or using another USB data cable or USB port.
+
+### 5. Start using S-Watch
+
+Once the upload is complete, reset or restart your Watchy.
+
+The watch should boot into S-Watch. Enjoy!
+
+---
+
+**Having trouble?**
+
+- Make sure you're using a USB data cable, not a charge-only cable.
+- Check that the Watchy is in bootloader mode before uploading.
+- Try another USB port if the serial device doesn't appear.
+- Check the [official Watchy Getting Started guide](https://watchy.sqfmi.com/docs/getting-started/) for additional hardware and bootloader information.
+
+
+
 
