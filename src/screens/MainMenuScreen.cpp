@@ -24,7 +24,10 @@ MainMenuScreen::MainMenuScreen(){
     newSelection("Alarms", [](){
         screenManager.setScreen(alarmScreen);
     });
-    newSelection("Timers");
+    
+    newSelection("Stopwatch", [](){
+        screenManager.setScreen(stopwatchScreen);
+    });
     newSelection("Date & Time");
 
 

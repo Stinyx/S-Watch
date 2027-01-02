@@ -150,6 +150,56 @@ void Draw::drawTimeEditor(int x, int y, int hour, int minute, int selectedDigit)
     }
 }
 
+// Draw stopwatch time in MM:SS format.
+void Draw::drawStopwatchTime(
+    int x,
+    int y,
+    int minutes,
+    int seconds
+) {
+    int digitSpacing = 5;
+
+    int style = settingsManager.getChoiceSetting("clockStyle", 0);
+
+    minutes = constrain(minutes, 0, 99);
+    seconds = constrain(seconds, 0, 59);
+
+    char timeToString[5];
+
+    snprintf(
+        timeToString,
+        sizeof(timeToString),
+        "%02d%02d",
+        minutes,
+        seconds
+    );
+
+    int offset = 0;
+
+    for (int i = 0; i < 4; i++) {
+        int digit = timeToString[i] - '0';
+
+        drawDigit(x + offset, y, digit, style);
+
+        if (i == 1) {
+            offset += digit_width + 3;
+
+            display.drawXBitmap(
+                x + offset,
+                y + (digit_height - dots_height) / 2,
+                dots,
+                dots_width,
+                dots_height,
+                GxEPD_BLACK
+            );
+
+            offset += dots_width + 3;
+        } else {
+            offset += digit_width + digitSpacing;
+        }
+    }
+}
+
 // Draws the current battery percentage and status at given coordinates on the screen
 void Draw::drawBattery(const BatteryInfo& battery, int x, int y, bool drawVolts, bool drawUSB) {
     char buffer[48];

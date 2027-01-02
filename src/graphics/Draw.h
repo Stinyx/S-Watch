@@ -14,6 +14,7 @@ public:
     void fill(int x, int y, int w, int h);
     void setPartial(int x, int y, int w, int h);
     void drawTimeEditor(int x, int y, int hour, int minute, int selectedDigit);
+    void drawStopwatchTime(int x, int y, int minutes, int seconds);
 
 
 private:
